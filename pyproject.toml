@@ -20,7 +20,7 @@ classifiers = [
     "Programming Language :: Python :: 3.15",
 ]
 dependencies = []
-description = "Insert here a oneline description of your project"
+description = "Advent Of Code 2026 puzzles solutions"
 
 [[project.authors]]
 name = "Project Author"
@@ -34,7 +34,6 @@ content-type = "text/markdown"
 
 [dependency-groups]
 dev = [
-    "buildenv>=2",
     "nmk-base",
     "nmk-python",
     "nmk-vscode",

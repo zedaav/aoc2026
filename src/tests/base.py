@@ -14,9 +14,15 @@ class AOCPuzzleTester(TestHelper):
         return self.INPUTS_ROOT / name
 
     # Test puzzle solution
-    def check_solution(self, puzzle: type[AOCPuzzle], input_name: str, expected_solution: int, solve_arg: int | str | None = None):
+    def check_solution(self, puzzle: type[AOCPuzzle], input_name: str | None, expected_solution: int, solve_arg: int | str | None = None):
         # Solve puzzle
-        p: AOCPuzzle = puzzle(self.get_input(input_name))
+        p: AOCPuzzle
+        if input_name:
+            p = puzzle(input_file=self.get_input(input_name))
+        elif isinstance(solve_arg, str):
+            p = puzzle(input_text=solve_arg)
+        else:
+            raise ValueError("Either input_name or solve_arg must be provided")
         solution = p.solve() if solve_arg is None else p.solve(solve_arg)
 
         # Verify solution

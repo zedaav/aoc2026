@@ -42,21 +42,26 @@ OFFSETS = {
 
 # Base class for puzzle solutions
 class AOCPuzzle(ABC):
-    def __init__(self, input_file: Path):
+    def __init__(self, input_file: Path | None = None, input_text: str | None = None):
         # Setup logger
         self._logger = logging.getLogger(__name__)
 
-        # Parse input file
-        self.input_file = input_file
         self.input_lines: list[str] = []
-        self.parse_file()
+        if input_file:
+            # Parse input file
+            self.parse_file(input_file)
+        elif input_text:
+            # Parse single line
+            self.input_lines.append(self.parse_line(1, input_text))
+        else:  # pragma: no cover
+            raise ValueError("Either input_file or input_text must be provided")
 
-    def parse_file(self):
+    def parse_file(self, input_file: Path):
         # Check file existence
-        assert self.input_file.is_file(), f"File not found: {self.input_file}"
+        assert input_file.is_file(), f"File not found: {input_file}"
 
         # Browse input lines
-        with self.input_file.open() as f:
+        with input_file.open() as f:
             for index, line in enumerate(f.readlines(), start=1):
                 # Remember parsed line
                 self.input_lines.append(self.parse_line(index, line))
