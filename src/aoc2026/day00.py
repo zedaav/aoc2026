@@ -10,7 +10,7 @@ Solutions for https://adventofcode.com/2026/day/0
 
 class D00Puzzle(AOCPuzzle):
     def __init__(self, input_file: Path):
-        # TODO: Initialize attributes here
+        # TODO: Setup data
 
         # Go with input file parsing
         super().__init__(input_file)
