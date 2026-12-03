@@ -1,3 +1,4 @@
+from itertools import combinations
 from pathlib import Path
 
 from .puzzle import AOCPuzzle
@@ -62,4 +63,18 @@ class D03Step1Puzzle(D03Puzzle):
 
 class D03Step2Puzzle(D03Puzzle):
     def solve(self, some_arg: int | str | None = None) -> int:
-        return 0
+        # Iterate on all trees couples
+        squares_count = 0
+        found_squares: set[frozenset[tuple[int, int]]] = set()
+        for (x1, y1), (x2, y2) in combinations(self.all_trees, 2):
+            # Get offsets + Check if bottom corners are also trees
+            dx, dy = x2 - x1, y2 - y1
+            x3, y3 = x2 - dy, y2 + dx
+            x4, y4 = x3 - dx, y3 - dy
+            if all((cx, cy) in self.all_trees for cx, cy in [(x3, y3), (x4, y4)]):
+                square = frozenset({(x1, y1), (x2, y2), (x3, y3), (x4, y4)})
+                if square not in found_squares:
+                    self._logger.debug(f"Found square: {square}")
+                    found_squares.add(square)
+                    squares_count += 1
+        return squares_count
