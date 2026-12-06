@@ -1,6 +1,3 @@
-from itertools import product
-from pathlib import Path
-
 from .puzzle import AOCPuzzle
 
 """
@@ -13,50 +10,35 @@ ALL_COLORS = "roygbv"
 
 
 class D04Puzzle(AOCPuzzle):
-    def __init__(self, input_file: Path):
-        # Setup data
-        self.barcodes: list[list[tuple[int, str]]] = []
-
-        # Go with input file parsing
-        super().__init__(input_file)
-
-    def parse_line(self, index: int, line: str) -> str:
-        # Super call to get line
-        parsed_line = super().parse_line(index, line)
-        barcode: list[tuple[int, str]] = []
-        for pos, char in enumerate(parsed_line):
-            if char in ALL_COLORS:
-                barcode.append((pos, char))
-        self.barcodes.append(barcode)
-
-        return parsed_line
+    def _solve(self, lines: list[str]) -> int:
+        # Iterate on all lines
+        total = 0
+        for line in lines:
+            # Iterate on all possible lengths
+            for length in range(1, len(line) + 1):  # pragma: no branch
+                # Grep colors for each position
+                length_ok = True
+                for pos in range(length):
+                    colors = set(line[i] for i in range(pos, len(line), length) if line[i] in ALL_COLORS)
+                    if len(colors) > 1:
+                        # At least two colors found for this position, so this length is invalid
+                        length_ok = False
+                        break
+                if length_ok:
+                    # Found a valid length
+                    self._logger.debug(f"Found valid length {length} for line: {line}")
+                    total += length
+                    break
+        return total
 
 
 class D04Step1Puzzle(D04Puzzle):
-    def find_length(self, barcode: list[tuple[int, str]]) -> int:
-        # No data in barcode: only wildcards
-        if not barcode:
-            return 1
-
-        # Iterate on all possible lengths
-        for length in range(1, len(barcode) + 1):
-            # Iterate on all possible color combinations
-            for pattern in product(ALL_COLORS, repeat=length):
-                # Check if all positions match
-                if all(pattern[exp_i % length] == exp_c for exp_i, exp_c in barcode):
-                    self._logger.info(f"Pattern match with {pattern} for barcode {barcode}")
-                    return length
-
-        raise RuntimeError(f"No length found for barcode: {barcode}")
-
     def solve(self, some_arg: int | str | None = None) -> int:
         # Iterate on all lines
-        total = 0
-        for barcode in self.barcodes:
-            total += self.find_length(barcode)
-        return total
+        return self._solve(self.input_lines)
 
 
 class D04Step2Puzzle(D04Puzzle):
     def solve(self, some_arg: int | str | None = None) -> int:
-        return 0
+        # Work with one single big line
+        return self._solve(["".join(self.input_lines)])
