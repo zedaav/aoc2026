@@ -11,7 +11,7 @@ class TestD05(AOCPuzzleTester):
         self.check_solution(D05Step1Puzzle, "d05.input.txt", 24395)
 
     def test_step2_sample(self):
-        self.check_solution(D05Step2Puzzle, "d05.sample.txt", 0)
+        self.check_solution(D05Step2Puzzle, "d05.sample.txt", 35332647)
 
     def test_step2_input(self):
-        self.check_solution(D05Step2Puzzle, "d05.input.txt", 0)
+        self.check_solution(D05Step2Puzzle, "d05.input.txt", 41656435)

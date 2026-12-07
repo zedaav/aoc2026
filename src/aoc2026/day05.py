@@ -1,3 +1,4 @@
+from collections import deque
 from collections.abc import Callable
 from pathlib import Path
 
@@ -83,4 +84,13 @@ class D05Step1Puzzle(D05Puzzle):
 
 class D05Step2Puzzle(D05Puzzle):
     def solve(self, some_arg: int | str | None = None) -> int:
-        return 0
+        results = set([0])
+        candidates = deque([0])
+        while candidates:
+            current = candidates.popleft()
+            for button in self.buttons:
+                next_value = button(current)
+                if (next_value < 10_000) and (next_value not in results):
+                    results.add(next_value)
+                    candidates.append(next_value)
+        return sum(results)
