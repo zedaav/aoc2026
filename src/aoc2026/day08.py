@@ -1,3 +1,4 @@
+import math
 from pathlib import Path
 
 from .puzzle import AOCPuzzle
@@ -37,19 +38,27 @@ class D08Puzzle(AOCPuzzle):
 
         return parsed_line
 
+    def get_char(self, pos: int) -> str:
+        L0 = len(self.seed)
+        while pos > L0:
+            d: int = pos - L0
+            # Find step n so that n*(n-1)//2 < d <= n*(n+1)//2
+            n = math.isqrt(2 * d)
+            if n * (n + 1) // 2 < d:
+                n += 1
+
+            prev_len = L0 + (n - 1) * n // 2
+            j = pos - prev_len - 1
+            pos = (2 * n - 1) - j
+
+        return self.seed[pos - 1]
+
 
 class D08Step1Puzzle(D08Puzzle):
     def solve(self, some_arg: int | str | None = None) -> str:
-        # Brute force resolution
-        step = 0
-        pw = self.seed
-        while len(pw) < (self.pw_start + self.pw_len):
-            step += 1
-            pw += pw[step - 1 : (2 * step) - 1][::-1]
-            self._logger.info(f"step {step}: {pw}")
-        return pw[self.pw_start - 1 : self.pw_start - 1 + self.pw_len]
+        return "".join(self.get_char(self.pw_start + i) for i in range(self.pw_len))
 
 
 class D08Step2Puzzle(D08Puzzle):
-    def solve(self, some_arg: int | str | None = None) -> int:
-        return 0
+    def solve(self, some_arg: int | str | None = None) -> str:
+        return "".join(self.get_char(100000000000000 + self.pw_start + i) for i in range(self.pw_len))
