@@ -12,3 +12,7 @@ config:
   pythonProjectFileItems:
     project:
       description: Advent Of Code 2026 puzzles solutions
+
+  # Dependencies
+  pythonPackageRequirements:
+    - numpy
